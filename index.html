@@ -216,7 +216,7 @@
             
              
           
-          </div>
+        
           
             
           </p>
@@ -488,35 +488,12 @@
         desc.className = 'text-[11px] sm:text-xs text-[#5d3c46] leading-relaxed';
         desc.textContent = item.note;
 
-        const actionRow = document.createElement('div');
-        actionRow.className = 'pt-1 flex items-center justify-between gap-2';
-        const replaceLabel = document.createElement('label');
-        replaceLabel.className = 'text-[11px] font-semibold text-rosewarm-600 hover:text-rosewarm-500 underline underline-offset-2 cursor-pointer';
-        replaceLabel.textContent = item.customImageSrc ? '🔄 Зураг солих' : '📷 Өөрийн зураг тавих';
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.className = 'hidden';
-        fileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            list[index].customImageSrc = reader.result;
-            renderPolaroidCards();
-          };
-          reader.readAsDataURL(file);
-        });
-        replaceLabel.appendChild(fileInput);
+       
 
-        const zoomBtn = document.createElement('button');
-        zoomBtn.type = 'button';
-        zoomBtn.textContent = '🔍 Томруулах';
-        zoomBtn.className = 'text-[11px] font-semibold text-[#6f4954] hover:text-rosewarm-600 cursor-pointer';
-        zoomBtn.addEventListener('click', () => openMemoryLightbox(list, index));
-
-        actionRow.appendChild(replaceLabel);
-        actionRow.appendChild(zoomBtn);
+        
+       
+     
+        
         textBox.appendChild(title);
         textBox.appendChild(desc);
         textBox.appendChild(actionRow);
